@@ -37,7 +37,7 @@ export default async function Home() {
             </a>
           ))}
         </nav>
-        <a className="nav__lang" href="/ru">
+        <a className="nav__lang" href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/ru`}>
           УКР / РУС
         </a>
         <MobileMenu links={NAV} cta={c.cta} phone={c.contacts.phone} />

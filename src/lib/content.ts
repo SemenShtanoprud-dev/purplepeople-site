@@ -133,7 +133,7 @@ function findFounderPhoto(): string | undefined {
   const file = ["jpg", "jpeg", "png", "webp", "avif"]
     .map((ext) => `founder.${ext}`)
     .find((f) => existsSync(path.join(process.cwd(), "public", "media", f)));
-  return file ? `/media/${file}` : undefined;
+  return file ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/${file}` : undefined;
 }
 
 export async function getContent(): Promise<SiteContent> {

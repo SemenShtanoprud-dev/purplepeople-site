@@ -100,7 +100,7 @@ export default function LeadForm({ services, phone }: { services: string[]; phon
     setStatus("sending");
     try {
       const website = (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
-      const res = await fetch("/api/lead", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/lead`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, phone: tel, service, website }),
